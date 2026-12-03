@@ -8,11 +8,11 @@ export const personalInfo = {
   description:
     "Saya adalah seorang web developer yang passionate dalam membangun aplikasi web modern yang elegant, performant, dan user-friendly. Dengan pengalaman dalam berbagai teknologi frontend dan backend, saya selalu berusaha menghadirkan solusi terbaik untuk setiap project.",
   email: "ferhan142009@gmail.com",
-  phone: "+62 821-2388-7404",
+  phone: "+62 851-1990-2576",
   location: "Bandung, Indonesia",
   github: "https://github.com/ehann14",
   instagram: "https://www.instagram.com/ehann.31",
-  whatsapp: "https://wa.me/6282123887404",
+  whatsapp: "https://wa.me/6285119902576",
   cvUrl: "/cv-ehan.pdf",
   avatar: "images/I'm.jpeg",
 };
