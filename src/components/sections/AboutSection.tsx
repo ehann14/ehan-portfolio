@@ -17,25 +17,25 @@ const highlights = [
     icon: HiCode,
     title: "Clean Code",
     description: "Menulis kode yang bersih, terstruktur, dan mudah dimaintain.",
-    color: "#3B82F6",
+    color: "#7B9AD0",
   },
   {
     icon: HiLightningBolt,
     title: "Fast Performance",
     description: "Membangun aplikasi yang cepat, ringan, dan performant.",
-    color: "#06B6D4",
+    color: "#6FA3C7",
   },
   {
     icon: HiHeart,
     title: "Passionate",
     description: "Sangat passionate dalam dunia web development dan UI/UX design.",
-    color: "#EC4899",
+    color: "#8396C9",
   },
   {
     icon: HiAcademicCap,
     title: "Always Learning",
     description: "Selalu belajar teknologi baru dan mengikuti perkembangan industri.",
-    color: "#8B5CF6",
+    color: "#6D8BC0",
   },
 ];
 
@@ -79,8 +79,8 @@ export function AboutSection() {
             className="text-base leading-relaxed mb-8"
             style={{ color: "var(--text-secondary)" }}
           >
-            Dengan pengalaman dalam <strong style={{ color: "#60A5FA" }}>typescript</strong>,{" "}
-            <strong style={{ color: "#60A5FA" }}>Laravel</strong>, dan berbagai teknologi modern
+            Dengan pengalaman dalam <strong style={{ color: "var(--accent)" }}>typescript</strong>,{" "}
+            <strong style={{ color: "var(--accent)" }}>Laravel</strong>, dan berbagai teknologi modern
             lainnya, saya selalu berusaha memberikan solusi terbaik untuk setiap tantangan yang ada.
           </motion.p>
 
@@ -97,11 +97,11 @@ export function AboutSection() {
                 <div
                   className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                   style={{
-                    backgroundColor: "rgba(59,130,246,0.1)",
-                    border: "1px solid rgba(59,130,246,0.2)",
+                    backgroundColor: "var(--accent-soft)",
+                    border: "1px solid var(--accent-line)",
                   }}
                 >
-                  <item.icon className="w-4 h-4" style={{ color: "#60A5FA" }} />
+                  <item.icon className="w-4 h-4" style={{ color: "var(--accent)" }} />
                 </div>
                 <span className="text-sm" style={{ color: "var(--text-secondary)" }}>
                   <span style={{ color: "var(--text-muted)" }}>{item.label}: </span>
@@ -164,7 +164,7 @@ export function AboutSection() {
             <div
               className="absolute top-0 left-0 w-full h-1 rounded-t-2xl"
               style={{
-                background: "linear-gradient(90deg, #3B82F6, #06B6D4, #6366F1)",
+                background: "linear-gradient(90deg, #2F5597, #5B80BE, #1E3F7A)",
               }}
             />
             <p
@@ -175,7 +175,7 @@ export function AboutSection() {
             </p>
             <p
               className="text-xs mt-2 font-semibold"
-              style={{ color: "#60A5FA", fontFamily: "var(--font-mono)" }}
+              style={{ color: "var(--accent)", fontFamily: "var(--font-mono)" }}
             >
               — Muhamad Ferhan
             </p>

@@ -7,12 +7,12 @@ import { SectionWrapper, SectionHeading } from "@/components/ui/SectionWrapper";
 import { certificates } from "@/data/portfolio";
 
 const certColors = [
-  { from: "#3B82F6", to: "#06B6D4" },
-  { from: "#8B5CF6", to: "#EC4899" },
-  { from: "#10B981", to: "#06B6D4" },
-  { from: "#F59E0B", to: "#EF4444" },
-  { from: "#6366F1", to: "#8B5CF6" },
-  { from: "#EC4899", to: "#F59E0B" },
+  { from: "#7B9AD0", to: "#2F5597" },
+  { from: "#6F91C9", to: "#2D4A7C" },
+  { from: "#86A3D4", to: "#35568A" },
+  { from: "#6A8CC4", to: "#1F3A6A" },
+  { from: "#7798CE", to: "#2A4A80" },
+  { from: "#8AA6D6", to: "#27426F" },
 ];
 
 export function CertificatesSection() {
@@ -65,7 +65,7 @@ export function CertificatesSection() {
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   onError={(e) => {
                     e.currentTarget.src =
-                      "https://placehold.co/400x300/1e293b/60A5FA?text=Certificate";
+                      "https://placehold.co/400x300/0c1626/7B9AD0?text=Certificate";
                   }}
                 />
                 <div
@@ -79,7 +79,7 @@ export function CertificatesSection() {
               {/* Content */}
               <div className="p-5">
                 <h3
-                  className="font-bold text-sm mb-1 group-hover:text-blue-400 transition-colors leading-tight"
+                  className="font-bold text-sm mb-1 group-hover:text-[var(--accent)] transition-colors leading-tight"
                   style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)" }}
                 >
                   {cert.title}
@@ -141,7 +141,7 @@ export function CertificatesSection() {
               <div
                 className="h-1.5 w-full"
                 style={{
-                  background: "linear-gradient(90deg, #3B82F6, #06B6D4, #6366F1)",
+                  background: "linear-gradient(90deg, #2F5597, #5B80BE, #1E3F7A)",
                 }}
               />
 
@@ -165,7 +165,7 @@ export function CertificatesSection() {
                     alt={selected.title}
                     className="w-full h-auto object-contain"
                     onError={(e) => {
-                      e.currentTarget.src = "https://placehold.co/800x600/1e293b/60A5FA?text=Certificate+Not+Found";
+                      e.currentTarget.src = "https://placehold.co/800x600/0c1626/7B9AD0?text=Certificate+Not+Found";
                     }}
                   />
                 </div>
@@ -183,9 +183,9 @@ export function CertificatesSection() {
                   <span
                     className="px-2 py-0.5 rounded-lg text-xs"
                     style={{
-                      backgroundColor: "rgba(59,130,246,0.1)",
-                      color: "#60A5FA",
-                      border: "1px solid rgba(59,130,246,0.2)",
+                      backgroundColor: "var(--accent-soft)",
+                      color: "var(--accent)",
+                      border: "1px solid var(--accent-line)",
                       fontFamily: "var(--font-mono)",
                     }}
                   >
@@ -200,7 +200,7 @@ export function CertificatesSection() {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-medium text-white transition-all hover:opacity-90"
                   style={{
-                    background: "linear-gradient(135deg, #3B82F6, #06B6D4)",
+                    background: "linear-gradient(135deg, #2F5597, #1E3F7A)",
                     fontFamily: "var(--font-body)",
                   }}
                 >

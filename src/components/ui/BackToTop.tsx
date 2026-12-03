@@ -27,7 +27,7 @@ export function BackToTop() {
           onClick={scrollToTop}
           className="fixed bottom-8 right-6 z-40 w-11 h-11 rounded-2xl flex items-center justify-center shadow-lg transition-shadow hover:shadow-xl"
           style={{
-            background: "linear-gradient(135deg, #3B82F6, #06B6D4)",
+            background: "linear-gradient(135deg, #2F5597, #1E3F7A)",
           }}
           aria-label="Back to top"
         >

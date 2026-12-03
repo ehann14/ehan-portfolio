@@ -12,29 +12,29 @@ const socials = [
     icon: FaGithub,
     label: "GitHub",
     url: personalInfo.github,
-    color: "#6e7681",
-    hoverColor: "#f0f6fc",
+    color: "#8FA6CC",
+    hoverColor: "#C6D4EC",
   },
   {
     icon: FaInstagram,
     label: "Instagram",
     url: personalInfo.instagram,
-    color: "#E1306C",
-    hoverColor: "#E1306C",
+    color: "#8FA6CC",
+    hoverColor: "#C6D4EC",
   },
   {
     icon: FaWhatsapp,
     label: "WhatsApp",
     url: personalInfo.whatsapp,
-    color: "#25D366",
-    hoverColor: "#25D366",
+    color: "#8FA6CC",
+    hoverColor: "#C6D4EC",
   },
   {
     icon: HiMail,
     label: "Email",
     url: `mailto:${personalInfo.email}`,
-    color: "#3B82F6",
-    hoverColor: "#3B82F6",
+    color: "#8FA6CC",
+    hoverColor: "#C6D4EC",
   },
 ];
 
@@ -108,11 +108,11 @@ export function ContactSection() {
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
                   style={{
-                    backgroundColor: "rgba(59,130,246,0.1)",
-                    border: "1px solid rgba(59,130,246,0.2)",
+                    backgroundColor: "var(--accent-soft)",
+                    border: "1px solid var(--accent-line)",
                   }}
                 >
-                  <item.icon className="w-5 h-5 text-blue-400" />
+                  <item.icon className="w-5 h-5" style={{ color: "var(--accent)" }} />
                 </div>
                 <div>
                   <p className="text-xs" style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
@@ -170,12 +170,12 @@ export function ContactSection() {
             transition={{ delay: 0.4 }}
             className="p-5 rounded-2xl relative overflow-hidden"
             style={{
-              backgroundColor: "rgba(59,130,246,0.05)",
-              border: "1px solid rgba(59,130,246,0.2)",
+              backgroundColor: "rgba(91,128,190,0.06)",
+              border: "1px solid rgba(91,128,190,0.22)",
             }}
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#7B9AD0] animate-pulse" />
               <span
                 className="text-sm font-semibold"
                 style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)" }}
@@ -222,7 +222,7 @@ export function ContactSection() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Nama kamu"
-                className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
+                className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[#5B80BE]/30"
                 style={{
                   backgroundColor: "var(--surface)",
                   color: "var(--text-primary)",
@@ -244,7 +244,7 @@ export function ContactSection() {
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder="Perihal pesan"
-                className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
+                className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[#5B80BE]/30"
                 style={{
                   backgroundColor: "var(--surface)",
                   color: "var(--text-primary)",
@@ -266,7 +266,7 @@ export function ContactSection() {
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Ceritakan project atau pertanyaan kamu..."
                 rows={4}
-                className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30 resize-none"
+                className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[#5B80BE]/30 resize-none"
                 style={{
                   backgroundColor: "var(--surface)",
                   color: "var(--text-primary)",
@@ -284,8 +284,8 @@ export function ContactSection() {
               className="w-full py-3.5 rounded-xl font-semibold text-sm text-white flex items-center justify-center gap-2 transition-all disabled:opacity-70"
               style={{
                 background: sent
-                  ? "linear-gradient(135deg, #10B981, #06B6D4)"
-                  : "linear-gradient(135deg, #3B82F6, #06B6D4)",
+                  ? "linear-gradient(135deg, #3E6B8F, #2B4F73)"
+                  : "linear-gradient(135deg, #2F5597, #1E3F7A)",
                 fontFamily: "var(--font-body)",
               }}
             >

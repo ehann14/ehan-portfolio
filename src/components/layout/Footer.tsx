@@ -38,7 +38,7 @@ export function Footer() {
               onClick={() => scrollToSection("hero")}
               className="flex items-center gap-3 mb-3 mx-auto md:mx-0"
             >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2F5597] to-[#1E3F7A] flex items-center justify-center">
                 <span
                   className="text-white font-bold text-sm"
                   style={{ fontFamily: "var(--font-display)" }}
@@ -68,7 +68,7 @@ export function Footer() {
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                className="text-sm transition-colors hover:text-blue-400"
+                className="text-sm transition-colors hover:text-[var(--accent)]"
                 style={{ color: "var(--text-muted)", fontFamily: "var(--font-body)" }}
               >
                 {link.label}
@@ -115,7 +115,7 @@ export function Footer() {
             Made with{" "}
             <HiHeart className="w-3 h-3 text-red-400" />
             {" "}by{" "}
-            <span style={{ color: "#60A5FA" }}>{personalInfo.name}</span>
+            <span style={{ color: "var(--accent)" }}>{personalInfo.name}</span>
           </p>
           <p
             className="text-xs"

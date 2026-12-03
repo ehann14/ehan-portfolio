@@ -43,27 +43,38 @@ export const projects = [
   },
   {
     id: 2,
-    title: "Website Store akun Game sederhana",
+    title: "ehanzstore.id – Marketplace Akun COC",
     description:
-      "Aplikasi manajemen data full-featured dengan Laravel, dilengkapi autentikasi, role management, export Excel/PDF, dan dashboard analitik yang komprehensif.",
+      "Marketplace jual beli akun Clash of Clans dengan katalog yang bisa difilter berdasarkan Town Hall, fitur bandingkan akun, sistem garansi dan cek garansi, booking DP, serta titip jual akun. Transaksi diarahkan aman lewat WhatsApp, dilengkapi testimoni pembeli terverifikasi.",
     image: "/images/ehanstore.png",
-    tags: ["HTML", "CSS", "JavaScript"],
-    liveUrl: "https://ehanzz-store.vercel.app/",
-    githubUrl: "https://github.com/ehann14/EhanzzStore.git",
+    tags: ["Laravel", "PHP", "MySQL", "JavaScript"],
+    liveUrl: "https://ehangg.my.id/",
+    githubUrl: "https://github.com/ehann14",
     featured: false,
   },
   {
-    id: 3,
-    title: "Landing Page Hosting",
+    id: 5,
+    title: "FleetFlow – Company Profile Ekspor Impor",
     description:
-      "Landing page untuk layanan hosting yang modern dan responsif, menampilkan paket layanan, fitur, harga, serta formulir pemesanan. Dibangun dengan HTML, CSS, dan JavaScript untuk performa optimal dan pengalaman pengguna yang intuitif.",
-    image: "/images/hosting.png",
+      "Website company profile untuk perusahaan jasa logistik ekspor-impor. Menampilkan hero slider, halaman layanan (ekspor, impor, customs clearance, logistik global), fitur tracking pengiriman, berita terbaru, testimoni klien, kontak via WhatsApp, serta pilihan bahasa Indonesia dan Inggris.",
+    image: "/images/fleetflow.png",
     tags: ["HTML", "CSS", "JavaScript"],
-    liveUrl: "https://ehanzhosting.vercel.app",
-    githubUrl: "https://github.com/ehann14/ehanzhosting.git",
+    liveUrl: "https://company-export.vercel.app/",
+    githubUrl: "https://github.com/ehann14",
     featured: false,
   },
-    {
+  {
+    id: 6,
+    title: "Fourloop – Thrift Terkurasi",
+    description:
+      "Website toko thrift preloved asal Bandung dengan landing page bercerita: kisah brand, alur kurasi empat tahap, halaman koleksi mingguan, dan testimoni pembeli. Pemesanan dilakukan lewat chat WhatsApp, dengan desain yang santai dan khas anak muda.",
+    image: "/images/fourloop.png",
+    tags: ["HTML", "CSS", "JavaScript"],
+    liveUrl: "https://thrift-fourloop-y4z1.vercel.app/",
+    githubUrl: "https://github.com/ehann14",
+    featured: false,
+  },
+  {
     id: 4,
     title: "Company Profile",
     description:
@@ -104,6 +115,16 @@ export const certificates = [
 ];
 
 export const experiences = [
+  {
+    id: 5,
+    type: "project",
+    title: "Membangun EHANZSTORE.ID – Marketplace Akun Clash of Clans",
+    company: "Proyek Pribadi",
+    period: "12 Oktober 2026 – Sekarang",
+    description:
+      "Merancang dan membangun marketplace jual beli akun Clash of Clans dari nol, dimulai 12 Oktober 2026. Fiturnya mencakup katalog akun dengan filter Town Hall, bandingkan akun, sistem garansi dan cek garansi, booking DP, titip jual akun, serta testimoni pembeli, dengan transaksi yang diarahkan aman lewat WhatsApp.",
+    tags: ["Full Stack", "Laravel", "MySQL", "E-Commerce", "UI/UX"],
+  },
   {
     id: 2,
     type: "education",

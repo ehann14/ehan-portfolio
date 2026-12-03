@@ -18,9 +18,9 @@ const skillIcons: Record<string, string> = {
 };
 
 const skillColors: Record<string, { from: string; to: string }> = {
-  Frontend: { from: "#3B82F6", to: "#06B6D4" },
-  Backend: { from: "#8B5CF6", to: "#EC4899" },
-  Database: { from: "#10B981", to: "#06B6D4" },
+  Frontend: { from: "#5B80BE", to: "#2F5597" },
+  Backend: { from: "#6F82BA", to: "#3A4C8A" },
+  Database: { from: "#5A93B5", to: "#2D5E80" },
 };
 
 function SkillBar({ skill, index }: { skill: (typeof skills)[0]; index: number }) {

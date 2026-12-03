@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTheme } from "next-themes";
-import { HiSun, HiMoon, HiMenuAlt3, HiX } from "react-icons/hi";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { personalInfo } from "@/data/portfolio";
 import { scrollToSection } from "@/lib/utils";
 
 const navLinks = [
@@ -20,19 +20,11 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
-      // Update active section
-      const sections = navLinks.map((l) => l.id);
-      for (const id of sections.reverse()) {
+      for (const id of navLinks.map((l) => l.id).reverse()) {
         const el = document.getElementById(id);
         if (el && window.scrollY >= el.offsetTop - 100) {
           setActiveSection(id);
@@ -55,111 +47,79 @@ export function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut", delay: 1.8 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "py-3"
-            : "py-5"
-        }`}
+        className="fixed top-0 left-0 right-0 z-50 py-4"
       >
         <div
-          className={`mx-4 md:mx-auto md:max-w-5xl rounded-2xl transition-all duration-300 ${
-            scrolled
-              ? "glass shadow-lg px-6 py-3"
-              : "px-6 py-2"
-          }`}
+          className="mx-4 md:mx-auto md:max-w-5xl rounded-full px-4 py-2.5 transition-all duration-300"
           style={{
-            backgroundColor: scrolled ? "rgba(var(--card-rgb, 17,24,39), 0.85)" : "transparent",
-            borderColor: scrolled ? "var(--border)" : "transparent",
-            border: scrolled ? "1px solid" : "none",
+            backgroundColor: scrolled ? "rgba(8,15,29,0.88)" : "rgba(8,15,29,0.40)",
+            border: "1px solid rgba(255,255,255,0.07)",
+            backdropFilter: "blur(14px)",
+            WebkitBackdropFilter: "blur(14px)",
           }}
         >
           <nav className="flex items-center justify-between">
             {/* Logo */}
-            <button
-              onClick={() => handleNavClick("hero")}
-              className="flex items-center gap-3 group"
-            >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                <span
-                  className="text-white font-bold text-base"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  F
-                </span>
-              </div>
+            <button onClick={() => handleNavClick("hero")} className="flex items-center gap-2.5">
               <span
-                className="font-bold text-base hidden sm:block"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-extrabold"
                 style={{
-                  color: "var(--text-primary)",
-                  fontFamily: "var(--font-display)",
-                  letterSpacing: "0.05em",
+                  color: "var(--accent)",
+                  border: "1px solid rgba(123,154,208,0.40)",
+                  backgroundColor: "rgba(123,154,208,0.08)",
+                  fontFamily: "var(--font-hero)",
                 }}
               >
-                Muhamad Ferhan
+                F
+              </span>
+              <span
+                className="font-bold text-sm text-white hidden sm:block"
+                style={{ fontFamily: "var(--font-hero)" }}
+              >
+                Ferhan
               </span>
             </button>
 
-            {/* Desktop Links */}
+            {/* Desktop links */}
             <ul className="hidden lg:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <li key={link.id}>
-                  <button
-                    onClick={() => handleNavClick(link.id)}
-                    className={`relative px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200 ${
-                      activeSection === link.id
-                        ? "text-blue-400"
-                        : ""
-                    }`}
-                    style={{
-                      color: activeSection === link.id ? "#60A5FA" : "var(--text-secondary)",
-                      fontFamily: "var(--font-body)",
-                    }}
-                  >
-                    {activeSection === link.id && (
-                      <motion.span
-                        layoutId="activeNav"
-                        className="absolute inset-0 rounded-xl"
-                        style={{ backgroundColor: "rgba(59,130,246,0.1)" }}
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      />
-                    )}
-                    <span className="relative">{link.label}</span>
-                  </button>
-                </li>
-              ))}
+              {navLinks.map((link) => {
+                const active = activeSection === link.id;
+                return (
+                  <li key={link.id}>
+                    <button
+                      onClick={() => handleNavClick(link.id)}
+                      className="relative px-3 py-1.5 text-[13px] font-medium transition-colors duration-200"
+                      style={{ color: active ? "#fff" : "var(--text-secondary)" }}
+                    >
+                      {link.label}
+                      {active && (
+                        <motion.span
+                          layoutId="activeNav"
+                          className="absolute left-3 right-3 -bottom-1 h-[2px] rounded-full"
+                          style={{ backgroundColor: "var(--accent)" }}
+                          transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                        />
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
 
-            {/* Right side */}
+            {/* Right */}
             <div className="flex items-center gap-2">
-              {/* Theme toggle */}
-              {mounted && (
-                <button
-                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-105"
-                  style={{
-                    backgroundColor: "var(--card)",
-                    color: "var(--text-secondary)",
-                    border: "1px solid var(--border)",
-                  }}
-                  aria-label="Toggle theme"
-                >
-                  {theme === "dark" ? (
-                    <HiSun className="w-4 h-4 text-yellow-400" />
-                  ) : (
-                    <HiMoon className="w-4 h-4 text-blue-400" />
-                  )}
-                </button>
-              )}
-
-              {/* Mobile menu button */}
+              <a
+                href={personalInfo.cvUrl}
+                download
+                className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white/90 hover:text-white transition-colors"
+                style={{ border: "1px solid rgba(255,255,255,0.12)", fontFamily: "var(--font-mono)" }}
+              >
+                CV
+              </a>
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="lg:hidden w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200"
-                style={{
-                  backgroundColor: "var(--card)",
-                  color: "var(--text-secondary)",
-                  border: "1px solid var(--border)",
-                }}
+                className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-white/80"
+                style={{ border: "1px solid rgba(255,255,255,0.12)" }}
                 aria-label="Toggle menu"
               >
                 {menuOpen ? <HiX className="w-4 h-4" /> : <HiMenuAlt3 className="w-4 h-4" />}
@@ -169,7 +129,7 @@ export function Navbar() {
         </div>
       </motion.header>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -178,10 +138,7 @@ export function Navbar() {
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="fixed top-20 left-4 right-4 z-40 rounded-2xl glass shadow-2xl lg:hidden overflow-hidden"
-            style={{
-              backgroundColor: "rgba(13,17,23,0.95)",
-              border: "1px solid var(--border)",
-            }}
+            style={{ backgroundColor: "rgba(8,15,29,0.96)", border: "1px solid rgba(255,255,255,0.08)" }}
           >
             <ul className="p-4 flex flex-col gap-1">
               {navLinks.map((link, i) => (
@@ -193,14 +150,10 @@ export function Navbar() {
                 >
                   <button
                     onClick={() => handleNavClick(link.id)}
-                    className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
-                      activeSection === link.id
-                        ? "bg-blue-500/10 text-blue-400"
-                        : "hover:bg-white/5"
-                    }`}
+                    className="w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors"
                     style={{
-                      color: activeSection === link.id ? "#60A5FA" : "var(--text-secondary)",
-                      fontFamily: "var(--font-body)",
+                      color: activeSection === link.id ? "var(--accent)" : "var(--text-secondary)",
+                      backgroundColor: activeSection === link.id ? "rgba(123,154,208,0.10)" : "transparent",
                     }}
                   >
                     {link.label}

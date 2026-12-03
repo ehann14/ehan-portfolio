@@ -50,9 +50,9 @@ export function SectionHeading({ tag, title, subtitle, center = false }: Section
           <span
             className="px-3 py-1 text-xs font-semibold rounded-full tracking-widest uppercase"
             style={{
-              backgroundColor: "rgba(59,130,246,0.1)",
-              color: "#60A5FA",
-              border: "1px solid rgba(59,130,246,0.2)",
+              backgroundColor: "var(--accent-soft)",
+              color: "var(--accent)",
+              border: "1px solid var(--accent-line)",
               fontFamily: "var(--font-mono)",
             }}
           >
@@ -91,7 +91,7 @@ export function SectionHeading({ tag, title, subtitle, center = false }: Section
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className={`mt-5 h-[2px] w-16 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 ${
+        className={`mt-5 h-[2px] w-16 rounded-full bg-gradient-to-r from-[#5B80BE] to-[#2F5597] ${
           center ? "mx-auto" : ""
         }`}
         style={{ originX: center ? 0.5 : 0 }}

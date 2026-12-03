@@ -8,18 +8,18 @@ import { experiences } from "@/data/portfolio";
 const typeConfig: Record<string, { icon: typeof HiBriefcase; color: string; bg: string }> = {
   work: {
     icon: HiBriefcase,
-    color: "#3B82F6",
-    bg: "rgba(59,130,246,0.1)",
+    color: "#7B9AD0",
+    bg: "rgba(123,154,208,0.10)",
   },
   project: {
     icon: HiCode,
-    color: "#06B6D4",
-    bg: "rgba(6,182,212,0.1)",
+    color: "#6FA3C7",
+    bg: "rgba(111,163,199,0.10)",
   },
   education: {
     icon: HiAcademicCap,
-    color: "#8B5CF6",
-    bg: "rgba(139,92,246,0.1)",
+    color: "#8C9BD0",
+    bg: "rgba(140,155,208,0.10)",
   },
 };
 
