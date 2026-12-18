@@ -126,13 +126,24 @@ export const experiences = [
     tags: ["Full Stack", "Laravel", "MySQL", "E-Commerce", "UI/UX"],
   },
   {
+    id: 6,
+    type: "project",
+    title: "Membuat Website Kelurahan Sukaraja",
+    company: "Kelurahan Sukaraja, Kota Bandung",
+    period: "2026",
+    description:
+      "Membangun website resmi Kelurahan Sukaraja dengan Laravel dan MySQL. Halaman publiknya mencakup profil kelurahan, informasi dan pengumuman, data kependudukan, peta wilayah RW, serta katalog layanan administrasi. Dilengkapi panel admin untuk mengelola konten, pengurus RT/RW, FAQ, dan kinerja, plus statistik pengunjung, log aktivitas, dan pemblokiran IP.",
+    tags: ["Full Stack", "Laravel", "MySQL", "Admin Panel", "UI/UX"],
+  },
+  {
     id: 2,
     type: "education",
-    title: "Ketua Kelompok Projek Vitour11",
+    title: "Membuat Projek Website Virtual Tour SMKN 11 Bandung",
     company: "SMK Negeri 11 Bandung",
     period: "2025 – 2026",
-    description: "Memimpin tim dalam pengembangan website sekolah dan sistem informasi internal.",
-    tags: ["Leadership", "Web Dev", "IT Management"],
+    description:
+      "Membuat website virtual tour SMK Negeri 11 Bandung (Vitour11) sebagai media pengenalan lingkungan sekolah secara online. Dibangun menggunakan Laravel dan MySQL sebagai proyek kelompok di sekolah.",
+    tags: ["Laravel", "MySQL", "Virtual Tour", "Web Dev"],
   },
   {
     id: 3,
