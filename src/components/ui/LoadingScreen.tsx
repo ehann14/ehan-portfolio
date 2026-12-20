@@ -6,7 +6,7 @@ import type { IconType } from "react-icons";
 import { SiTypescript, SiReact, SiLaravel, SiJavascript, SiNextdotjs } from "react-icons/si";
 
 // Lama animasi loading (ms). Setelah 100% splash menghilang.
-const DURATION = 3000;
+const DURATION = 1400;
 
 type Tile = {
   Icon: IconType;
@@ -19,11 +19,11 @@ type Tile = {
 };
 
 const tiles: Tile[] = [
-  { Icon: SiTypescript, pos: { top: "15%", left: "10%" }, rotate: -12, from: "#3A64AA", to: "#1E3F7A", delay: 0.1, float: 4.2 },
-  { Icon: SiReact, pos: { top: "13%", right: "10%" }, rotate: 14, from: "#18263F", to: "#0E1828", delay: 0.3, float: 4.8 },
-  { Icon: SiLaravel, pos: { bottom: "24%", left: "13%" }, rotate: -10, from: "#35568A", to: "#22407A", delay: 0.5, float: 5.2 },
-  { Icon: SiJavascript, pos: { bottom: "17%", left: "56%" }, rotate: 8, from: "#2B4A80", to: "#16305C", delay: 0.7, float: 4.5 },
-  { Icon: SiNextdotjs, pos: { bottom: "26%", right: "12%" }, rotate: -8, from: "#4A6FA8", to: "#2A4A80", delay: 0.9, float: 5.5 },
+  { Icon: SiTypescript, pos: { top: "15%", left: "10%" }, rotate: -12, from: "#3A64AA", to: "#1E3F7A", delay: 0.05, float: 4.2 },
+  { Icon: SiReact, pos: { top: "13%", right: "10%" }, rotate: 14, from: "#18263F", to: "#0E1828", delay: 0.12, float: 4.8 },
+  { Icon: SiLaravel, pos: { bottom: "24%", left: "13%" }, rotate: -10, from: "#35568A", to: "#22407A", delay: 0.2, float: 5.2 },
+  { Icon: SiJavascript, pos: { bottom: "17%", left: "56%" }, rotate: 8, from: "#2B4A80", to: "#16305C", delay: 0.28, float: 4.5 },
+  { Icon: SiNextdotjs, pos: { bottom: "26%", right: "12%" }, rotate: -8, from: "#4A6FA8", to: "#2A4A80", delay: 0.36, float: 5.5 },
 ];
 
 export function LoadingScreen() {
@@ -42,7 +42,7 @@ export function LoadingScreen() {
       if (t < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        doneTimer = setTimeout(() => setLoading(false), 250);
+        doneTimer = setTimeout(() => setLoading(false), 150);
       }
     };
 
@@ -63,7 +63,7 @@ export function LoadingScreen() {
               "radial-gradient(55% 50% at 50% 50%, rgba(47,85,151,0.28), transparent 72%), radial-gradient(35% 35% at 85% 10%, rgba(30,63,122,0.18), transparent 70%), #080F1D",
           }}
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.03, transition: { duration: 0.7, ease: "easeInOut" } }}
+          exit={{ opacity: 0, transition: { duration: 0.4, ease: "easeInOut" } }}
         >
           {/* Grid tipis */}
           <div
@@ -89,7 +89,7 @@ export function LoadingScreen() {
               }}
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.2, delay: 0.2 + i * 0.2, ease: "easeOut" }}
+              transition={{ duration: 0.8, delay: 0.1 + i * 0.1, ease: "easeOut" }}
             />
           ))}
 
@@ -123,7 +123,7 @@ export function LoadingScreen() {
             <motion.p
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
+              transition={{ delay: 0.1, duration: 0.4 }}
               className="mb-3 text-[10px] tracking-[0.45em] sm:text-xs"
               style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}
             >
@@ -131,9 +131,9 @@ export function LoadingScreen() {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ delay: 0.45, duration: 0.9, ease: "easeOut" }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.6, ease: "easeOut" }}
               className="leading-none text-white"
               style={{ fontSize: "clamp(3.5rem, 13vw, 8.5rem)" }}
             >
@@ -142,7 +142,7 @@ export function LoadingScreen() {
               </span>
               <span
                 style={{
-                  fontFamily: "'Instrument Serif', Georgia, serif",
+                  fontFamily: "var(--font-serif)",
                   fontStyle: "italic",
                   fontWeight: 400,
                   color: "#8FAADB",
@@ -159,7 +159,7 @@ export function LoadingScreen() {
             className="absolute bottom-10 left-6 right-6 sm:left-[20%] sm:right-[20%]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
+            transition={{ delay: 0.2 }}
           >
             <div
               className="mb-2 flex items-center justify-between text-[9px] tracking-[0.3em] sm:text-[10px]"

@@ -17,7 +17,17 @@ async function logVisit() {
 
 export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    logVisit();
+    // Tunda sampai browser idle supaya tidak bersaing dengan render awal
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(logVisit, { timeout: 4000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(logVisit, 2500);
+    return () => clearTimeout(t);
   }, []);
 
   return (

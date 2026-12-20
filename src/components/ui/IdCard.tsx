@@ -35,7 +35,7 @@ export function IdCard() {
   useEffect(() => {
     const t = ++token.current;
     y.set(-320);
-    const drop = animate(y, 0, { type: "spring", stiffness: 90, damping: 9, delay: 2 });
+    const drop = animate(y, 0, { type: "spring", stiffness: 90, damping: 9, delay: 1.1 });
     drop.then(() => idle(t));
     return () => {
       drop.stop();
@@ -99,7 +99,7 @@ export function IdCard() {
           style={{ fontFamily: "var(--font-mono)" }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, y: [0, 6, 0] }}
-          transition={{ opacity: { delay: 3.5 }, y: { delay: 3.5, duration: 1.6, repeat: Infinity } }}
+          transition={{ opacity: { delay: 2.5 }, y: { delay: 2.5, duration: 1.6, repeat: Infinity } }}
         >
           tarik kartunya ↓
         </motion.div>
@@ -146,6 +146,7 @@ export function IdCard() {
                 src={`/${personalInfo.avatar}`}
                 alt={personalInfo.fullName}
                 fill
+                priority
                 sizes="240px"
                 draggable={false}
                 className="object-cover object-top contrast-125 grayscale"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiExternalLink, HiCode } from "react-icons/hi";
 import { FaGithub } from "react-icons/fa";
@@ -12,10 +13,13 @@ function ProjectThumbnail({ project }: { project: typeof projects[0] }) {
   // Jika project punya image URL (bukan SVG), render <img>
   if (project.image && project.image.startsWith("/images/")) {
     return (
-      <img
+      <Image
         src={project.image}
         alt={project.title}
-        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+        fill
+        sizes="(min-width: 1152px) 560px, (min-width: 768px) 46vw, 92vw"
+        quality={70}
+        className="object-cover transition-transform duration-300 group-hover:scale-105"
         onError={(e) => {
           // Fallback jika gambar error
           e.currentTarget.style.display = "none";
@@ -171,7 +175,7 @@ export function ProjectsSection() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -20 }}
-              transition={{ delay: i * 0.1, duration: 0.4 }}
+              transition={{ delay: Math.min(i, 3) * 0.08, duration: 0.35 }}
               whileHover={{ y: -6 }}
               className="group rounded-3xl overflow-hidden transition-shadow duration-300 hover:shadow-2xl"
               style={{

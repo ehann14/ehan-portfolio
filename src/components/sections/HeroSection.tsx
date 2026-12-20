@@ -40,7 +40,7 @@ export function HeroSection() {
           {/* Left */}
           <div className="w-full lg:w-[62%] text-center lg:text-left">
             <motion.p
-              {...fade(1.9)}
+              {...fade(0.9)}
               className="mb-5 inline-flex items-center gap-2 text-sm"
               style={{ color: "var(--accent)", fontFamily: "var(--font-mono)" }}
             >
@@ -49,7 +49,7 @@ export function HeroSection() {
             </motion.p>
 
             <motion.h1
-              {...fade(2.0)}
+              {...fade(0.95)}
               className="mb-8 font-extrabold uppercase leading-[0.92] tracking-tight"
               style={{ fontFamily: "var(--font-hero)", fontSize: "clamp(3rem, 8vw, 7rem)" }}
             >
@@ -62,7 +62,7 @@ export function HeroSection() {
               </span>
             </motion.h1>
 
-            <motion.p {...fade(2.2)} className="mb-3 text-lg font-semibold text-white md:text-xl">
+            <motion.p {...fade(1.05)} className="mb-3 text-lg font-semibold text-white md:text-xl">
               Seorang{" "}
               <span style={{ color: "var(--accent)" }}>
                 <TypeAnimation
@@ -75,7 +75,7 @@ export function HeroSection() {
             </motion.p>
 
             <motion.p
-              {...fade(2.3)}
+              {...fade(1.1)}
               className="mx-auto mb-5 max-w-md text-sm leading-relaxed lg:mx-0"
               style={{ color: "var(--text-secondary)" }}
             >
@@ -84,7 +84,7 @@ export function HeroSection() {
             </motion.p>
 
             <motion.div
-              {...fade(2.4)}
+              {...fade(1.15)}
               className="mb-8 flex flex-wrap items-center justify-center gap-5 text-xs lg:justify-start"
               style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}
             >
@@ -96,7 +96,7 @@ export function HeroSection() {
               </span>
             </motion.div>
 
-            <motion.div {...fade(2.5)} className="flex flex-wrap justify-center gap-3 lg:justify-start">
+            <motion.div {...fade(1.2)} className="flex flex-wrap justify-center gap-3 lg:justify-start">
               <motion.button
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}

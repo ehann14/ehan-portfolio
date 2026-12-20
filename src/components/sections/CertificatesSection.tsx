@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiX, HiExternalLink } from "react-icons/hi";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionWrapper";
@@ -59,13 +60,15 @@ export function CertificatesSection() {
                 className="w-full aspect-[4/3] overflow-hidden relative"
                 style={{ backgroundColor: "var(--surface)" }}
               >
-                <img
+                <Image
                   src={cert.image}
                   alt={cert.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  fill
+                  sizes="(min-width: 1152px) 360px, (min-width: 768px) 30vw, 46vw"
+                  quality={70}
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                   onError={(e) => {
-                    e.currentTarget.src =
-                      "https://placehold.co/400x300/0c1626/7B9AD0?text=Certificate";
+                    e.currentTarget.style.opacity = "0";
                   }}
                 />
                 <div
@@ -160,13 +163,14 @@ export function CertificatesSection() {
 
                 {/* Certificate Image */}
                 <div className="mb-6 rounded-2xl overflow-hidden shadow-lg">
-                  <img
+                  <Image
                     src={selected.image}
                     alt={selected.title}
+                    width={1200}
+                    height={900}
+                    sizes="(min-width: 768px) 672px, 92vw"
+                    quality={80}
                     className="w-full h-auto object-contain"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://placehold.co/800x600/0c1626/7B9AD0?text=Certificate+Not+Found";
-                    }}
                   />
                 </div>
 
