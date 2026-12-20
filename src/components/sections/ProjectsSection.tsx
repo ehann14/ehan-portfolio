@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactElement } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiExternalLink, HiCode } from "react-icons/hi";
@@ -31,7 +31,7 @@ function ProjectThumbnail({ project }: { project: typeof projects[0] }) {
   }
 
   // Render SVG placeholder untuk project lain
-  const svgMap: Record<number, JSX.Element> = {
+  const svgMap: Record<number, ReactElement> = {
     1: (
       <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
         <defs>

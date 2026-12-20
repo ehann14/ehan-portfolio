@@ -44,38 +44,42 @@ const contactInfo = [
   { icon: HiLocationMarker, label: "Location", value: personalInfo.location },
 ];
 
-const WHATSAPP_NUMBER = "6285119902576"; // 085119902576
+// Nomor diambil dari data portfolio (+62 851-1990-2576 -> 6285119902576)
+const WHATSAPP_NUMBER = personalInfo.phone.replace(/\D/g, "");
 
 export function ContactSection() {
   const [form, setForm] = useState({ name: "", subject: "", message: "" });
-  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = async () => {
-    if (!form.name || !form.message) return;
-    try {
-      setSending(true);
-
-      // Susun pesan dengan format yang sama seperti form (Nama, Subject, Pesan)
-      const waText =
-        `Halo, saya ingin menghubungi Anda melalui portfolio.\n\n` +
-        `Nama: ${form.name}\n` +
-        `Subject: ${form.subject || "-"}\n` +
-        `Pesan: ${form.message}`;
-
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-
-      setTimeout(() => {
-        setSending(false);
-        setSent(true);
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-        setForm({ name: "", subject: "", message: "" });
-        setTimeout(() => setSent(false), 4000);
-      }, 600);
-    } catch (err) {
-      console.error(err);
-      setSending(false);
+  const handleSubmit = () => {
+    if (!form.name.trim() || !form.message.trim()) {
+      setError("Isi nama dan pesan dulu ya.");
+      return;
     }
+    setError("");
+
+    // Susun pesan dengan format yang sama seperti form (Nama, Subject, Pesan)
+    const waText =
+      `Halo, saya ingin menghubungi Anda melalui portfolio.\n\n` +
+      `Nama: ${form.name.trim()}\n` +
+      `Subject: ${form.subject.trim() || "-"}\n` +
+      `Pesan: ${form.message.trim()}`;
+
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+    // Dibuka langsung saat klik (tanpa setTimeout) supaya tidak diblokir popup blocker
+    const a = document.createElement("a");
+    a.href = waUrl;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setSent(true);
+    setForm({ name: "", subject: "", message: "" });
+    setTimeout(() => setSent(false), 4000);
   };
 
   return (
@@ -280,7 +284,7 @@ export function ContactSection() {
               whileHover={{ scale: 1.02, y: -1 }}
               whileTap={{ scale: 0.98 }}
               onClick={handleSubmit}
-              disabled={sending || sent}
+              disabled={sent}
               className="w-full py-3.5 rounded-xl font-semibold text-sm text-white flex items-center justify-center gap-2 transition-all disabled:opacity-70"
               style={{
                 background: sent
@@ -289,12 +293,7 @@ export function ContactSection() {
                 fontFamily: "var(--font-body)",
               }}
             >
-              {sending ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full spinner" />
-                  Mengalihkan ke WhatsApp...
-                </>
-              ) : sent ? (
+              {sent ? (
                 <>
                   <HiCheck className="w-4 h-4" />
                   Terkirim ke WhatsApp!
@@ -306,6 +305,12 @@ export function ContactSection() {
                 </>
               )}
             </motion.button>
+
+            {error && (
+              <p role="alert" className="mt-3 text-center text-xs" style={{ color: "#F2A5A5" }}>
+                {error}
+              </p>
+            )}
           </div>
         </motion.div>
       </div>
