@@ -2,6 +2,7 @@
 
 import { ThemeProvider } from "next-themes";
 import { useEffect } from "react";
+import CursorGlow from "@/components/ui/CursorGlow";
 
 async function logVisit() {
   try {
@@ -33,6 +34,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
       {children}
+      <CursorGlow />
     </ThemeProvider>
   );
 }
