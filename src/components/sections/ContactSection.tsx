@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { HiMail, HiPhone, HiLocationMarker, HiCheck } from "react-icons/hi";
 import { FaGithub, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionWrapper";
+import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { personalInfo } from "@/data/portfolio";
 
 const socials = [
@@ -126,6 +127,7 @@ export function ContactSection() {
                     {item.value}
                   </p>
                 </div>
+                {item.label === "Email" && <CopyEmailButton email={item.value} />}
               </motion.div>
             ))}
           </div>
