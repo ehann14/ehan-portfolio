@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LanguageProvider";
 import { motion } from "framer-motion";
 import { HiBriefcase, HiCode, HiAcademicCap } from "react-icons/hi";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionWrapper";
@@ -24,6 +25,7 @@ const typeConfig: Record<string, { icon: typeof HiBriefcase; color: string; bg: 
 };
 
 export function ExperienceSection() {
+  const t = useT();
   return (
     <SectionWrapper id="experience">
       <SectionHeading
@@ -86,10 +88,10 @@ export function ExperienceSection() {
                           fontFamily: "var(--font-display)",
                         }}
                       >
-                        {exp.title}
+                        {t(exp.title)}
                       </h3>
                       <p className="text-sm font-medium mt-0.5" style={{ color: config.color }}>
-                        {exp.company}
+                        {t(exp.company)}
                       </p>
                     </div>
                     <span
@@ -101,7 +103,7 @@ export function ExperienceSection() {
                         fontFamily: "var(--font-mono)",
                       }}
                     >
-                      {exp.period}
+                      {t(exp.period)}
                     </span>
                   </div>
 
@@ -109,14 +111,14 @@ export function ExperienceSection() {
                     className="text-sm leading-relaxed mb-4"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    {exp.description}
+                    {t(exp.description)}
                   </p>
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2">
                     {exp.tags.map((tag) => (
                       <span
-                        key={tag}
+                        key={t(tag)}
                         className="px-2.5 py-1 rounded-lg text-xs"
                         style={{
                           backgroundColor: "var(--surface)",
@@ -125,7 +127,7 @@ export function ExperienceSection() {
                           fontFamily: "var(--font-mono)",
                         }}
                       >
-                        {tag}
+                        {t(tag)}
                       </span>
                     ))}
                   </div>

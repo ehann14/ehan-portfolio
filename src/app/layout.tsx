@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/components/LanguageProvider";
 import type { Metadata, Viewport } from "next";
 import { Poppins, Plus_Jakarta_Sans, Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
@@ -89,8 +90,10 @@ export default function RootLayout({
     >
       <body>
         <Providers>
+          <LanguageProvider>
           {children}
           <AdminSecretButton />
+          </LanguageProvider>
         </Providers>
       </body>
     </html>

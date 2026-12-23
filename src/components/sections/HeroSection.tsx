@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LanguageProvider";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { FiArrowUpRight, FiMapPin, FiBriefcase } from "react-icons/fi";
@@ -14,6 +15,7 @@ const fade = (delay: number) => ({
 });
 
 export function HeroSection() {
+  const t = useT();
   return (
     <section
       id="hero"
@@ -45,7 +47,7 @@ export function HeroSection() {
               style={{ color: "var(--accent)", fontFamily: "var(--font-mono)" }}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#7B9AD0]" />
-              hello, saya
+              {t("hello, saya")}
             </motion.p>
 
             <motion.h1
@@ -63,7 +65,7 @@ export function HeroSection() {
             </motion.h1>
 
             <motion.p {...fade(1.05)} className="mb-3 text-lg font-semibold text-white md:text-xl">
-              Seorang{" "}
+              {t("Seorang")}{" "}
               <span style={{ color: "var(--accent)" }}>
                 <TypeAnimation
                   sequence={["Full Stack Developer", 2000, "Web Developer", 2000, "UI Designer", 2000]}
@@ -79,8 +81,7 @@ export function HeroSection() {
               className="mx-auto mb-5 max-w-md text-sm leading-relaxed lg:mx-0"
               style={{ color: "var(--text-secondary)" }}
             >
-              Saya membangun aplikasi web modern yang elegan dan performant, mulai dari frontend
-              hingga backend, dengan memperhatikan setiap detail.
+              {t("Saya membangun aplikasi web modern yang elegan dan performant, mulai dari frontend hingga backend, dengan memperhatikan setiap detail.")}
             </motion.p>
 
             <motion.div
@@ -107,7 +108,7 @@ export function HeroSection() {
                   boxShadow: "0 10px 28px -10px rgba(47,85,151,0.6)",
                 }}
               >
-                Lihat Proyek
+                {t("Lihat Proyek")}
                 <span className="flex h-6 w-6 items-center justify-center rounded-md bg-black/20">
                   <FiArrowUpRight />
                 </span>
@@ -120,7 +121,7 @@ export function HeroSection() {
                 className="inline-flex items-center gap-3 rounded-xl py-2.5 pl-5 pr-2.5 text-sm font-semibold text-white"
                 style={{ border: "1px solid rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.03)" }}
               >
-                Kontak Saya
+                {t("Kontak Saya")}
                 <span
                   className="flex h-6 w-6 items-center justify-center rounded-md"
                   style={{ backgroundColor: "rgba(255,255,255,0.08)" }}

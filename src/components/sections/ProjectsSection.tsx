@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LanguageProvider";
 import { useState, type ReactElement } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -129,6 +130,7 @@ function ProjectThumbnail({ project }: { project: typeof projects[0] }) {
 }
 
 export function ProjectsSection() {
+  const t = useT();
   const [filter, setFilter] = useState("All");
   const tags = ["All", "JavaScript", "Laravel", "Python", "Next.js"];
   const filtered =
@@ -248,10 +250,10 @@ export function ProjectsSection() {
                   className="font-bold text-lg mb-2 group-hover:text-[var(--accent)] transition-colors"
                   style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)" }}
                 >
-                  {project.title}
+                  {t(project.title)}
                 </h3>
                 <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
-                  {project.description}
+                  {t(project.description)}
                 </p>
 
                 {/* Tags */}

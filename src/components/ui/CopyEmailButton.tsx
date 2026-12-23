@@ -1,10 +1,12 @@
 "use client";
 
+import { useT } from "@/components/LanguageProvider";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiCheck, HiClipboardCopy } from "react-icons/hi";
 
 export function CopyEmailButton({ email }: { email: string }) {
+  const t = useT();
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   // Notifikasi hilang sendiri setelah 2 detik
@@ -49,7 +51,7 @@ export function CopyEmailButton({ email }: { email: string }) {
               className="absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium shadow-lg pointer-events-none"
               style={{ backgroundColor: "var(--card)", border: "1px solid var(--border)", color: "var(--text-primary)" }}
             >
-              {status === "copied" ? "Tersalin!" : "Gagal menyalin"}
+              {t(status === "copied" ? "Tersalin!" : "Gagal menyalin")}
             </motion.span>
           )}
         </AnimatePresence>

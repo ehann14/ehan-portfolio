@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LanguageProvider";
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
@@ -37,6 +38,7 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({ tag, title, subtitle, center = false }: SectionHeadingProps) {
+  const t = useT();
   return (
     <div className={`mb-14 ${center ? "text-center" : ""}`}>
       {tag && (
@@ -68,7 +70,7 @@ export function SectionHeading({ tag, title, subtitle, center = false }: Section
         className="text-3xl md:text-4xl lg:text-5xl font-bold"
         style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)" }}
       >
-        {title}
+        {t(title)}
       </motion.h2>
       {subtitle && (
         <motion.p
@@ -83,7 +85,7 @@ export function SectionHeading({ tag, title, subtitle, center = false }: Section
             marginRight: center ? "auto" : undefined,
           }}
         >
-          {subtitle}
+          {t(subtitle)}
         </motion.p>
       )}
       <motion.div

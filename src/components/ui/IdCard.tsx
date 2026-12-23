@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LanguageProvider";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { animate, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
@@ -12,6 +13,7 @@ const outline = { WebkitTextStroke: "1.5px rgba(255,255,255,0.85)", color: "tran
 const fadeMask = "linear-gradient(to bottom, transparent, black 20%, black 72%, transparent)";
 
 export function IdCard() {
+  const t = useT();
   const y = useMotionValue(0); // seberapa jauh kartu ditarik ke bawah (px)
   const angle = useMotionValue(0); // ayunan tali dari titik gantung (derajat)
   const tilt = useSpring(angle, { stiffness: 110, damping: 7 }); // kartu sedikit "ketinggalan" dari tali
@@ -101,7 +103,7 @@ export function IdCard() {
           animate={{ opacity: 1, y: [0, 6, 0] }}
           transition={{ opacity: { delay: 2.5 }, y: { delay: 2.5, duration: 1.6, repeat: Infinity } }}
         >
-          tarik kartunya ↓
+          {t("tarik kartunya ↓")}
         </motion.div>
       )}
 

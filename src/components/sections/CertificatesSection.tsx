@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LanguageProvider";
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,6 +19,7 @@ const certColors = [
 ];
 
 export function CertificatesSection() {
+  const t = useT();
   // Perbaikan 1: Memastikan sintaks useState benar dengan tanda kurung sudut < >
   const [selected, setSelected] = useState<(typeof certificates)[0] | null>(null);
 
@@ -64,7 +66,7 @@ export function CertificatesSection() {
               >
                 <Image
                   src={cert.image}
-                  alt={cert.title}
+                  alt={t(cert.title)}
                   fill
                   sizes="(min-width: 1152px) 360px, (min-width: 768px) 30vw, 46vw"
                   quality={70}
@@ -87,7 +89,7 @@ export function CertificatesSection() {
                   className="font-bold text-sm mb-1 group-hover:text-[var(--accent)] transition-colors leading-tight"
                   style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)" }}
                 >
-                  {cert.title}
+                  {t(cert.title)}
                 </h3>
                 <p
                   className="text-xs mb-3"
@@ -169,7 +171,7 @@ export function CertificatesSection() {
                 <div className="mb-6 rounded-2xl overflow-hidden shadow-lg">
                   <Image
                     src={selected.image}
-                    alt={selected.title}
+                    alt={t(selected.title)}
                     width={1200}
                     height={900}
                     sizes="(min-width: 768px) 672px, 92vw"
@@ -182,7 +184,7 @@ export function CertificatesSection() {
                   className="text-xl font-bold mb-2"
                   style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)" }}
                 >
-                  {selected.title}
+                  {t(selected.title)}
                 </h2>
                 <div className="flex items-center gap-4 mb-6">
                   <span style={{ color: "var(--text-secondary)", fontSize: "14px" }}>

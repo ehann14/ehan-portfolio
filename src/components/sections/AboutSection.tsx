@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage, useT } from "@/components/LanguageProvider";
 import { motion } from "framer-motion";
 import {
   HiCode,
@@ -46,6 +47,8 @@ const info = [
 ];
 
 export function AboutSection() {
+  const t = useT();
+  const { lang } = useLanguage();
   return (
     <SectionWrapper id="about">
       <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -65,10 +68,11 @@ export function AboutSection() {
             className="text-base leading-relaxed mb-6"
             style={{ color: "var(--text-secondary)" }}
           >
-            Saya adalah <strong style={{ color: "var(--text-primary)" }}>Muhamad Ferhan</strong>, seorang web
-            developer yang berbasis di Bandung, Indonesia. Saya memiliki passion yang besar dalam
-            membangun produk digital yang tidak hanya fungsional, tetapi juga memiliki tampilan yang
-            indah dan pengalaman pengguna yang luar biasa.
+            {lang === "en" ? (
+              <>I am <strong style={{ color: "var(--text-primary)" }}>Muhamad Ferhan</strong>, a web developer based in Bandung, Indonesia. I love building digital products that are not only functional but also beautiful, with a great user experience.</>
+            ) : (
+              <>Saya adalah <strong style={{ color: "var(--text-primary)" }}>Muhamad Ferhan</strong>, seorang web developer yang berbasis di Bandung, Indonesia. Saya memiliki passion yang besar dalam membangun produk digital yang tidak hanya fungsional, tetapi juga memiliki tampilan yang indah dan pengalaman pengguna yang luar biasa.</>
+            )}
           </motion.p>
 
           <motion.p
@@ -79,9 +83,11 @@ export function AboutSection() {
             className="text-base leading-relaxed mb-8"
             style={{ color: "var(--text-secondary)" }}
           >
-            Dengan pengalaman dalam <strong style={{ color: "var(--accent)" }}>typescript</strong>,{" "}
-            <strong style={{ color: "var(--accent)" }}>Laravel</strong>, dan berbagai teknologi modern
-            lainnya, saya selalu berusaha memberikan solusi terbaik untuk setiap tantangan yang ada.
+            {lang === "en" ? (
+              <>With experience in <strong style={{ color: "var(--accent)" }}>TypeScript</strong>, <strong style={{ color: "var(--accent)" }}>Laravel</strong>, and other modern technologies, I always aim to deliver the best solution for every challenge.</>
+            ) : (
+              <>Dengan pengalaman dalam <strong style={{ color: "var(--accent)" }}>TypeScript</strong>, <strong style={{ color: "var(--accent)" }}>Laravel</strong>, dan berbagai teknologi modern lainnya, saya selalu berusaha memberikan solusi terbaik untuk setiap tantangan yang ada.</>
+            )}
           </motion.p>
 
           {/* Info grid */}
@@ -105,7 +111,7 @@ export function AboutSection() {
                 </div>
                 <span className="text-sm" style={{ color: "var(--text-secondary)" }}>
                   <span style={{ color: "var(--text-muted)" }}>{item.label}: </span>
-                  <span style={{ color: "var(--text-primary)" }}>{item.value}</span>
+                  <span style={{ color: "var(--text-primary)" }}>{t(item.value)}</span>
                 </span>
               </div>
             ))}
@@ -144,7 +150,7 @@ export function AboutSection() {
                 {item.title}
               </h3>
               <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                {item.description}
+                {t(item.description)}
               </p>
             </motion.div>
           ))}

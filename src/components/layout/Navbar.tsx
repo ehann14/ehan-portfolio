@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/LanguageProvider";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
@@ -17,6 +18,7 @@ const navLinks = [
 ];
 
 export function Navbar() {
+  const { lang, toggle } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
@@ -125,6 +127,15 @@ export function Navbar() {
               >
                 CV
               </a>
+              <button
+                type="button"
+                onClick={toggle}
+                aria-label={lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
+                className="h-9 px-3 rounded-full text-xs font-semibold text-white/80"
+                style={{ border: "1px solid rgba(255,255,255,0.12)" }}
+              >
+                {lang === "id" ? "EN" : "ID"}
+              </button>
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
                 className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-white/80"

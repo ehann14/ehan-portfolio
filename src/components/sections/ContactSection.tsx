@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LanguageProvider";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { HiMail, HiPhone, HiLocationMarker, HiCheck } from "react-icons/hi";
@@ -49,6 +50,7 @@ const contactInfo = [
 const WHATSAPP_NUMBER = personalInfo.phone.replace(/\D/g, "");
 
 export function ContactSection() {
+  const t = useT();
   const [form, setForm] = useState({ name: "", subject: "", message: "" });
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -62,10 +64,10 @@ export function ContactSection() {
 
     // Susun pesan dengan format yang sama seperti form (Nama, Subject, Pesan)
     const waText =
-      `Halo, saya ingin menghubungi Anda melalui portfolio.\n\n` +
-      `Nama: ${form.name.trim()}\n` +
+      `${t("Halo, saya ingin menghubungi Anda melalui portfolio.")}\n\n` +
+      `${t("Nama")}: ${form.name.trim()}\n` +
       `Subject: ${form.subject.trim() || "-"}\n` +
-      `Pesan: ${form.message.trim()}`;
+      `${t("Pesan")}: ${form.message.trim()}`;
 
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
 
@@ -190,8 +192,7 @@ export function ContactSection() {
               </span>
             </div>
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-              Saat ini saya sedang open untuk freelance project dan kolaborasi. Response time: dalam
-              24 jam.
+              {t("Saat ini saya sedang open untuk freelance project dan kolaborasi. Response time: dalam 24 jam.")}
             </p>
           </motion.div>
         </div>
@@ -212,7 +213,7 @@ export function ContactSection() {
             className="font-bold text-lg mb-6"
             style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)" }}
           >
-            Kirim Pesan
+            {t("Kirim Pesan")}
           </h3>
 
           <div className="space-y-4">
@@ -221,13 +222,13 @@ export function ContactSection() {
                 className="block text-xs font-medium mb-2"
                 style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}
               >
-                Nama
+                {t("Nama")}
               </label>
               <input
                 type="text"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Nama kamu"
+                placeholder={t("Nama kamu")}
                 className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[#5B80BE]/30"
                 style={{
                   backgroundColor: "var(--surface)",
@@ -249,7 +250,7 @@ export function ContactSection() {
                 type="text"
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                placeholder="Perihal pesan"
+                placeholder={t("Perihal pesan")}
                 className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[#5B80BE]/30"
                 style={{
                   backgroundColor: "var(--surface)",
@@ -265,12 +266,12 @@ export function ContactSection() {
                 className="block text-xs font-medium mb-2"
                 style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}
               >
-                Pesan
+                {t("Pesan")}
               </label>
               <textarea
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="Ceritakan project atau pertanyaan kamu..."
+                placeholder={t("Ceritakan project atau pertanyaan kamu...")}
                 rows={4}
                 className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[#5B80BE]/30 resize-none"
                 style={{
@@ -298,19 +299,19 @@ export function ContactSection() {
               {sent ? (
                 <>
                   <HiCheck className="w-4 h-4" />
-                  Terkirim ke WhatsApp!
+                  {t("Terkirim ke WhatsApp!")}
                 </>
               ) : (
                 <>
                   <FaWhatsapp className="w-4 h-4" />
-                  Kirim via WhatsApp
+                  {t("Kirim via WhatsApp")}
                 </>
               )}
             </motion.button>
 
             {error && (
               <p role="alert" className="mt-3 text-center text-xs" style={{ color: "#F2A5A5" }}>
-                {error}
+                {t(error)}
               </p>
             )}
           </div>
