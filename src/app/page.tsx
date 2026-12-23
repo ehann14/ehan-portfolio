@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/layout/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 
 // Section di bawah layar dipisah menjadi chunk sendiri supaya JS awal lebih kecil
@@ -18,6 +19,7 @@ export default function Home() {
     <>
       <LoadingScreen />
       <div className="noise-overlay" />
+      <ScrollProgress />
       <Navbar />
       <main>
         <HeroSection />

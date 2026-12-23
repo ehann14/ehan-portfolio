@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiX, HiExternalLink } from "react-icons/hi";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionWrapper";
+import { trackSpot } from "@/components/ui/SpotlightCard";
 import { certificates } from "@/data/portfolio";
 
 const certColors = [
@@ -41,7 +42,8 @@ export function CertificatesSection() {
               transition={{ delay: i * 0.1 }}
               whileHover={{ y: -6, scale: 1.02 }}
               onClick={() => setSelected(cert)}
-              className="group text-left rounded-2xl overflow-hidden transition-shadow duration-300 hover:shadow-xl"
+              onPointerMove={trackSpot}
+              className="spotlight-card group text-left rounded-2xl overflow-hidden transition-shadow duration-300 hover:shadow-xl"
               style={{
                 backgroundColor: "var(--card)",
                 border: "1px solid var(--border)",
@@ -112,6 +114,8 @@ export function CertificatesSection() {
                   />
                 </div>
               </div>
+              <span aria-hidden="true" className="spotlight-glow" />
+              <span aria-hidden="true" className="spotlight-border" />
             </motion.button>
           );
         })}

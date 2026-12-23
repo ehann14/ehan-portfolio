@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { HiExternalLink, HiCode } from "react-icons/hi";
 import { FaGithub } from "react-icons/fa";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionWrapper";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { projects } from "@/data/portfolio";
 
 // Helper component untuk render thumbnail (SVG atau Image)
@@ -169,7 +170,7 @@ export function ProjectsSection() {
       <div className="grid md:grid-cols-2 gap-6">
         <AnimatePresence mode="popLayout">
           {filtered.map((project, i) => (
-            <motion.div
+            <SpotlightCard
               key={project.id}
               layout
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -302,7 +303,7 @@ export function ProjectsSection() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </SpotlightCard>
           ))}
         </AnimatePresence>
       </div>

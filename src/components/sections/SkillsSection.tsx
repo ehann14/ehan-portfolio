@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionWrapper";
+import { trackSpot } from "@/components/ui/SpotlightCard";
 import { skills } from "@/data/portfolio";
 
 const skillIcons: Record<string, string> = {
@@ -34,7 +35,8 @@ function SkillBar({ skill, index }: { skill: (typeof skills)[0]; index: number }
       initial={{ opacity: 0, x: -20 }}
       animate={isInView ? { opacity: 1, x: 0 } : {}}
       transition={{ delay: index * 0.08, duration: 0.5 }}
-      className="group"
+      onPointerMove={trackSpot}
+      className="spotlight-card group rounded-2xl"
     >
       <div
         className="p-4 rounded-2xl transition-all duration-300 hover:scale-[1.01]"
@@ -85,6 +87,8 @@ function SkillBar({ skill, index }: { skill: (typeof skills)[0]; index: number }
           />
         </div>
       </div>
+      <span aria-hidden="true" className="spotlight-glow" />
+      <span aria-hidden="true" className="spotlight-border" />
     </motion.div>
   );
 }

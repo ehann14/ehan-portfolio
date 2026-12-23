@@ -95,3 +95,36 @@ body {
 
 @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
 .float-animation { animation: float 4s ease-in-out infinite; }
+
+/* ===== Spotlight card ===== */
+:root { --spot-fill: rgba(47, 85, 151, 0.07); --spot-line: rgba(47, 85, 151, 0.4); }
+.dark { --spot-fill: rgba(123, 154, 208, 0.07); --spot-line: rgba(169, 191, 228, 0.4); }
+
+.spotlight-card { position: relative; }
+
+.spotlight-glow,
+.spotlight-border {
+  position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; z-index: 10;
+  opacity: 0; transition: opacity 0.35s ease;
+}
+
+.spotlight-glow {
+  background: radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-fill), transparent 65%);
+}
+
+/* Cahaya hanya pada garis tepi: isi tengah dipotong dengan mask */
+.spotlight-border {
+  padding: 1.5px;
+  background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-line), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Hanya untuk perangkat dengan mouse, agar tidak "nyangkut" di layar sentuh */
+@media (hover: hover) {
+  .spotlight-card:hover > .spotlight-glow,
+  .spotlight-card:hover > .spotlight-border { opacity: 1; }
+}
